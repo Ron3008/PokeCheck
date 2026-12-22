@@ -18,15 +18,19 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-MODEL_PATH = os.getenv("MODEL_PATH", "pokemon_model.keras")
+MODEL_PATH = os.getenv("MODEL_PATH", "best_resnet50.keras")
 model = tf.keras.models.load_model(MODEL_PATH)
 
 def prepare_image(image_bytes: bytes) -> np.ndarray:
     img = Image.open(io.BytesIO(image_bytes)).convert("RGB")
-    img = img.resize((224, 224))
     img_array = np.array(img, dtype=np.float32)
-    # Catatan: Jika saat training di Emergent pakai rescale 1./255 dan BUKAN preprocess_input,
-    # ganti baris di bawah menjadi: img_array = img_array / 255.0
+
+    img_array = tf.image.resize_with_pad(
+        img_array,
+        224,
+        224
+    ).numpy()
+
     img_array = preprocess_input(img_array)
     return img_array
 
