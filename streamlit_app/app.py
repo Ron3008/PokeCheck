@@ -5,7 +5,7 @@ import streamlit as st
 import tensorflow as tf #type:ignore
 from tensorflow.keras.applications.resnet50 import preprocess_input
 
-MODEL_PATH = Path(__file__).resolve().parent / "backend" / "best_resnet50.keras"
+MODEL_PATH = Path(__file__).resolve().parents[1] / "backend" / "best_resnet50.keras"
 
 st.set_page_config(page_title="PokeScanner", page_icon="🃏", layout="centered")
 
