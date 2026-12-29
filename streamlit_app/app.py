@@ -2,7 +2,7 @@ from pathlib import Path
 import numpy as np
 from PIL import Image
 import streamlit as st
-import tensorflow as tf #type:ignore
+import tensorflow as tf
 from tensorflow.keras.applications.resnet50 import preprocess_input
 
 MODEL_PATH = Path(__file__).resolve().parents[1] / "backend" / "best_resnet50.keras"
