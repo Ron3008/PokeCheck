@@ -13,18 +13,31 @@ st.set_page_config(page_title="PokeScanner", page_icon="🃏", layout="centered"
 def load_pokecheck_model():
     return tf.keras.models.load_model(MODEL_PATH)
 
+
 def predict_card(pil_img: Image.Image, model):
-    img = pil_img.convert("RGB").resize((224, 224))
+    img = pil_img.convert("RGB")
+
     arr = np.array(img, dtype=np.float32)
-    # Jika saat training pakai rescale=1./255, ganti baris di bawah menjadi: arr = arr / 255.0
+
+    arr = tf.image.resize_with_pad(
+        arr,
+        224,
+        224
+    ).numpy()
+
     arr = preprocess_input(arr)
+
     batch = np.expand_dims(arr, axis=0)
 
     pred = model.predict(batch, verbose=0)
+
     prob_real = float(pred[0][0])
+
     if prob_real >= 0.5:
         return "REAL", prob_real * 100.0, prob_real
+
     return "FAKE", (1.0 - prob_real) * 100.0, prob_real
+
 
 st.title("PokeScanner — AI Pokémon Card Authenticator")
 st.caption("ResNet50 · Batch Upload & Camera Scanner")
